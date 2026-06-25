@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AZEON - Relatórios</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/relatorios.css') }}">
+</head>
+
+<body>
+
+<a href="/dashboard" class="btn-dashboard">
+    🏠 Voltar
+</a>
+
+<h1>📑 Central de Relatórios AZEON</h1>
+
+<div class="cards">
+
+    <a href="/exportar_excel" class="card">
+        <h2>📊 Excel</h2>
+        <p>Exportar todos os checklists</p>
+    </a>
+
+    <a href="/exportar_pdf" class="card">
+        <h2>📄 PDF</h2>
+        <p>Gerar relatório completo</p>
+    </a>
+
+</div>
+
+</body>
+</html>

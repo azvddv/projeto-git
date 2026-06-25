@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZEON Inspect | Checklist</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <a href="/dashboard" class="btn-dashboard">
+        ← Dashboard
+    </a>
+
+    <div class="checklist-layout">
+
+        <div class="checklist-main">
+
+            <div class="az- card">
+
+                <h1>Checklist de Inspeção</h1>
+
+                <p class="subtitle">
+                    Realize a inspeção diária da máquina.
+                </p>
+
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="az-card">
+
+                    <h2>Informações Gerais</h2>
+
+                    <label>Máquina</label>
+
+                    <select name="maquina">
+                        {% for maquina in maquinas %}
+                        <option>{{ maquina[0] }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <label>Operador</label>
+
+                    <select name="operador">
+                        {% for operador in operadores %}
+                        <option>{{ operador[0] }}</option>
+                        {% endfor %}
+                    </select>
+
+                  <label>Tipo de Checklist</label>
+
+<select name="tipo" required>
+    <option value="Entrada">🚜 Entrada</option>
+    <option value="Saída">🏁 Saída</option>
+</select>
+
+                </div>
+
+                <div class="az-card">
+
+                    <h2>Itens de Verificação</h2>
+
+                    <label>Óleo</label>
+
+                    <select name="oleo">
+                        <option>OK</option>
+                        <option>Atenção</option>
+                        <option>Crítico</option>
+                    </select>
+
+                    <label>Freios</label>
+
+                    <select name="freios">
+                        <option>OK</option>
+                        <option>Atenção</option>
+                        <option>Crítico</option>
+                    </select>
+
+                    <label>Pneus</label>
+
+                    <select name="pneus">
+                        <option>OK</option>
+                        <option>Atenção</option>
+                        <option>Crítico</option>
+                    </select>
+
+                </div>
+
+                <div class="az-card">
+
+                    <h2>Evidências</h2>
+
+                    <input type="file" name="foto">
+
+                    <textarea name="observacoes" placeholder="Digite observações da inspeção..." rows="5"></textarea>
+
+                </div>
+
+                <button class="btn-save" type="submit">
+                    ✔ Finalizar Checklist
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="checklist-sidebar">
+
+            <div class="az-card">
+
+                <h3>Status da Inspeção</h3>
+
+                <div class="progress">
+                    <div class="progress-bar"></div>
+                </div>
+
+                <p>Checklist em andamento</p>
+
+                <hr>
+
+                <div class="status-item">
+                    🟢 Operacional
+                </div>
+
+                <div class="status-item">
+                    🟡 Atenção
+                </div>
+
+                <div class="status-item">
+                    🔴 Crítico
+                </div>
+                <div class="motivacional-box">
+
+                    <h4>💡 Mensagem do Dia</h4>
+
+                    <p id="frase-dia">
+                        Segurança não é prioridade, é valor.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <script>
+
+        const frases = [
+
+            "Segurança não é prioridade, é valor.",
+
+            "Pequenas inspeções evitam grandes acidentes.",
+
+            "Qualidade começa na atenção aos detalhes.",
+
+            "Uma máquina bem cuidada produz mais.",
+
+            "A prevenção sempre custa menos que a correção.",
+
+            "Excelência é fazer certo mesmo quando ninguém está olhando.",
+
+            "Todo checklist concluído é um risco evitado.",
+
+            "Quem inspeciona hoje evita parar amanhã.",
+
+            "Segurança e produtividade caminham juntas.",
+
+            "Grandes resultados nascem de pequenos cuidados diários.",
+
+            "Seu trabalho protege pessoas, equipamentos e resultados.",
+
+            "Inspecionar é investir no futuro da operação.",
+
+            "Uma equipe preparada faz toda a diferença.",
+
+            "Cada item verificado é mais confiabilidade para a operação.",
+
+            "A disciplina operacional gera excelência industrial."
+
+        ]
+
+        const hoje = new Date().getDate()
+
+        const indice = hoje % frases.length
+
+        document.getElementById("frase-dia").innerText = frases[indice]
+
+    </script>
+    <div class="emergencia-box">
+
+        <h4>🚨 Contatos de Emergência</h4>
+
+        <div class="supervisor">
+            <strong>Carlos Menezes</strong>
+            <span>(92) 99999-1111</span>
+        </div>
+
+        <div class="supervisor">
+            <strong>Patrícia Souza</strong>
+            <span>(92) 99999-2222</span>
+        </div>
+
+        <div class="supervisor">
+            <strong>Marcos Lima</strong>
+            <span>(92) 99999-3333</span>
+        </div>
+
+        <a href="/notificar_supervisores" class="btn-alerta">
+            📢 Notificar Todos Supervisores
+        </a>
+
+    </div>
+    <div id="modal-alerta" class="modal-alerta">
+
+        <div class="modal-content">
+
+            <h3>🚨 Alerta Enviado</h3>
+
+            <p>
+                Atenção! Foram encontrados defeitos em máquinas durante o checklist.
+                Todos os supervisores foram notificados.
+            </p>
+
+            <button onclick="fecharModal()">
+                OK
+            </button>
+
+        </div>
+
+    </div>
+    <script>
+
+        function notificarSupervisores() {
+
+            document.getElementById("modal-alerta").style.display = "flex";
+
+        }
+
+        function fecharModal() {
+
+            document.getElementById("modal-alerta").style.display = "none";
+
+        }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Supervisores - AZEON Inspect</title>
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<a href="/dashboard" class="btn-dashboard">
+    ← Dashboard
+</a>
+
+<div class="content">
+
+    <h1>Supervisores</h1>
+
+    <br>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="nome"
+            placeholder="Nome do Supervisor"
+            required
+        >
+
+        <input
+            type="text"
+            name="telefone"
+            placeholder="Telefone (somente números)"
+            required
+        >
+
+        <input
+            type="text"
+            name="cargo"
+            placeholder="Cargo"
+        >
+
+        <button type="submit">
+            Salvar Supervisor
+        </button>
+
+    </form>
+
+    <br><br>
+
+    <table>
+
+        <tr>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>Cargo</th>
+        </tr>
+
+        {% for supervisor in supervisores %}
+
+        <tr>
+            <td>{{ supervisor[1] }}</td>
+            <td>{{ supervisor[2] }}</td>
+            <td>{{ supervisor[3] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

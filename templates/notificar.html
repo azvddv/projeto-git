@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<title>Notificar Supervisores</title>
+
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AZEON Inspect | Central de Alertas</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<a href="/dashboard" class="btn-dashboard">
+    ← Dashboard
+</a>
+
+<div class="content">
+<h1>Central de Alertas</h1>
+
+<p style="color:#8fa9c5;">
+    Envie notificações rápidas para supervisores responsáveis.
+</p>
+
+<div class="cards">
+
+    <div class="card">
+
+        <h2>📱 WhatsApp</h2>
+
+        <p>
+            Notificar todos os supervisores cadastrados via WhatsApp.
+        </p>
+
+        {% for link in links %}
+
+        <a href="{{ link }}"
+           target="_blank"
+           class="btn-dashboard">
+            Enviar Alerta
+        </a>
+
+        <br><br>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="card">
+
+        <h2>📧 E-mail</h2>
+
+        <p>
+            Envio de alertas por e-mail corporativo.
+        </p>
+
+        <button disabled>
+            Em desenvolvimento
+        </button>
+        
+
+    </div>
+
+    <div class="card">
+
+        <h2>📋 Histórico</h2>
+
+        <p>
+            Visualize todos os alertas já enviados.
+        </p>
+
+        <a href="/alertas"
+           class="btn-dashboard">
+            Ver Histórico
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>

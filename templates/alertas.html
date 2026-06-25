@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Alertas Enviados | AZEON Inspect</title>
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+
+</head>
+
+<body>
+
+
+<a href="/dashboard" class="btn-dashboard">
+    ← Dashboard
+</a>
+
+<div class="content">
+
+    <h1>Histórico de Alertas</h1>
+
+    <br>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Supervisor</th>
+            <th>Telefone</th>
+            <th>Mensagem</th>
+            <th>Data</th>
+        </tr>
+
+        {% for alerta in alertas %}
+
+        <tr>
+            <td>{{ alerta[0] }}</td>
+            <td>{{ alerta[1] }}</td>
+            <td>{{ alerta[2] }}</td>
+            <td>{{ alerta[3] }}</td>
+            <td>{{ alerta[4] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AZEON Dashboard</title>
+    
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>AZEON</h2>
+        
+
+        <a href="/dashboard">📊 Dashboard</a>
+      <a href="#" onclick="abrirTela('/maquinas','Acessando cadastro de máquinas...'); return false;">
+    ⚙️ Máquinas
+</a>
+     <a href="#" onclick="abrirTela('/operadores','Acessando operadores...'); return false;">
+    👷 Operadores
+</a>
+
+<a href="#" onclick="abrirTela('/checklist','Abrindo checklist...'); return false;">
+    ✅ Checklist
+</a>
+
+<a href="#" onclick="abrirTela('/historico','Carregando histórico...'); return false;">
+    📋 Histórico
+</a>
+
+<a href="#" onclick="abrirTela('/relatorios','Gerando relatórios...'); return false;">
+    📑 Relatórios
+</a>
+
+<a href="#" onclick="abrirTela('/supervisores','Acessando supervisores...'); return false;">
+    👨‍💼 Supervisores
+</a>
+
+<a href="#" onclick="abrirTela('/alertas','Abrindo alertas...'); return false;">
+    🚨 Alertas Enviados
+</a>
+ <a href="#" onclick="abrirTela('/logout','Encerrando sessão AZEON...'); return false;">
+    🚪 Sair
+</a>
+    </div>
+
+    <div class="main-content">
+
+        <div class="container">
+
+            <h1 class="title">SYSTEM DASHBOARD</h1>
+<div class="executive-bar">
+
+    <div class="exec-item">
+        Disponibilidade
+       <strong>{{ ((maquinas_inspecionadas / total_maquinas) * 100)|round(0)|int if total_maquinas > 0 else 0 }}%</strong>
+    </div>
+
+    <div class="exec-item">
+        Alertas Hoje
+        <strong>{{ criticos }}</strong>
+    </div>
+
+    <div class="exec-item">
+        Checklists
+        <strong>{{ total_checklists }}</strong>
+    </div>
+
+   <div class="exec-item">
+    Supervisores
+    <strong>{{ total_supervisores }}</strong>
+</div>
+<div class="exec-item">
+    Máquinas Inspecionadas
+    <strong>{{ maquinas_inspecionadas }}</strong>
+</div>
+
+</div>
+            <div class="cards">
+
+    <div class="dashboard-card">
+        <div class="card-icon">⚙️</div>
+
+        <div class="card-info">
+            <span>Máquinas</span>
+            <h2>{{ total_maquinas }}</h2>
+            <small>Equipamentos cadastrados</small>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-icon">📋</div>
+
+        <div class="card-info">
+            <span>Checklists</span>
+            <h2>{{ total_checklists }}</h2>
+            <small>Inspeções realizadas</small>
+        </div>
+    </div>
+
+    <div class="dashboard-card success">
+        <div class="card-icon">🟢</div>
+
+        <div class="card-info">
+            <span>Operacionais</span>
+            <h2>{{ operacionais }}</h2>
+            <small>Normal</small>
+        </div>
+    </div>
+
+    <div class="dashboard-card warning">
+        <div class="card-icon">🟡</div>
+
+        <div class="card-info">
+            <span>Atenção</span>
+            <h2>{{ atencao }}</h2>
+            <small>Requer monitoramento</small>
+        </div>
+    </div>
+
+    <div class="dashboard-card danger">
+        <div class="card-icon">🔴</div>
+
+        <div class="card-info">
+            <span>Críticos</span>
+            <h2>{{ criticos }}</h2>
+            <small>ação imediata</small>
+        </div>
+        
+    </div>
+
+</div>
+<div class="dashboard-grid">
+
+    <!-- ATIVIDADE -->
+    <div class="activity-panel">
+
+        <h3>📡 Atividade Recente</h3>
+
+        <ul>
+        {% for item in ultimos_checklists %}
+            <li>
+                <strong>{{ item[1] }}</strong><br>
+                {{ item[0] }}<br>
+                <small>{{ item[2] }}</small>
+            </li>
+        {% endfor %}
+        </ul>
+
+    </div>
+
+    <!-- ALERTAS -->
+    <div class="alerts-panel">
+
+        <h3>🚨 Últimos Alertas Críticos</h3>
+
+        {% for alerta in ultimos_alertas %}
+
+        <div class="alert critical">
+
+            <strong>Máquina:</strong> {{ alerta[0] }}<br>
+            <strong>Operador:</strong> {{ alerta[1] }}<br>
+            <small>{{ alerta[2] }}</small>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+<div class="activity-panel">
+
+    <h3>👨‍💼 Supervisores Cadastrados</h3>
+
+    <ul>
+
+        {% for supervisor in ultimos_supervisores %}
+
+        <li>
+            <strong>{{ supervisor[0] }}</strong>
+            <br>
+            <small>{{ supervisor[1] }}</small>
+        </li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+</div> <!-- dashboard-grid -->
+
+</div> <!-- container -->
+
+</div> <!-- main-content -->
+
+<!-- TELA DE TRANSIÇÃO -->
+
+<div id="transition" class="transition">
+
+
+<div class="car-container">
+
+
+    <div class="focus"></div>
+
+</div>
+
+<div id="loadingText" class="text">
+    Carregando...
+</div>
+
+
+</div>
+
+<script>
+
+function abrirTela(url, texto){
+
+    const screen = document.getElementById("transition");
+    const text = document.getElementById("loadingText");
+
+    text.textContent = texto;
+
+    screen.style.display = "flex";
+
+    screen.classList.remove("zoom");
+
+    setTimeout(() => {
+        screen.classList.add("zoom");
+    }, 50);
+
+    setTimeout(() => {
+        window.location.href = url;
+    }, 1800);
+}
+
+</script>
+
+</body>
+</html>
+
+
+</div>
+    </div>
+    </div>
+    </div>
+    <script>
+
+function abrirTela(url, texto){
+
+    const screen = document.getElementById("transition");
+    const text = document.getElementById("loadingText");
+
+    text.textContent = texto;
+
+    screen.style.display = "flex";
+
+    screen.classList.remove("zoom");
+
+    setTimeout(() => {
+        screen.classList.add("zoom");
+    }, 50);
+
+    setTimeout(() => {
+        window.location.href = url;
+    }, 1800);
+}
+
+</script>
+</body>
+
+</html>

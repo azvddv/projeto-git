@@ -1,0 +1,40 @@
+</table><!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AZEON - Histórico</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/historico.css') }}">
+</head>
+
+<body>
+
+<a href="/dashboard" class="btn-dashboard">
+    🏠 Voltar
+</a>
+
+<h1>📋 Histórico de Checklists</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Máquina</th>
+        <th>Operador</th>
+        <th>Data</th>
+        <th>Status</th>
+    </tr>
+
+    {% for item in checklists %}
+    <tr>
+        <td>{{ item[0] }}</td>
+        <td>{{ item[1] }}</td>
+        <td>{{ item[2] }}</td>
+        <td>{{ item[3] }}</td>
+        <td>{{ item[8] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
